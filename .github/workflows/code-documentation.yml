@@ -1,0 +1,16 @@
+name: Gerar e publicar documentação de código no GitHub Pages
+
+on:
+  push:
+    branches: ['main', 'homologacao']
+  pull_request:
+    branches: ['main', 'homologacao']
+  workflow_dispatch:
+
+jobs:
+  call-workflow-reusable-deploy:
+    name: Gerar e publicar Documentação
+    uses: dtic-iftm/vrtl-workflows/.github/workflows/compodoc.yml@main
+    with:
+      repo: ${{ github.event.repository.name }}
+      deploy_enviroment: ${{ github.ref == 'refs/heads/main_' && 'producao' || 'homologacao' }}

@@ -1,0 +1,20 @@
+name: Publicação da API no servidor
+
+on:
+  push:
+    branches: ['main', 'homologacao']
+  pull_request:
+    branches: ['main', 'homologacao']
+  workflow_dispatch:
+
+jobs:
+  call-workflow-reusable-deploy:
+    name: Deploy da api
+    uses: dtic-iftm/vrtl-workflows/.github/workflows/deploy-nestjs-api.yml@main
+    with:
+      repo: ${{ github.event.repository.name }}
+      deploy_enviroment: ${{ github.ref == 'refs/heads/main' && 'producao' || 'homologacao' }}
+    secrets:
+      inherit
+      # Ao usar o parametro inherit, as variáveis de ambiente do repositório são passadas para o workflow chamado
+      # ➡️ Cadastre o conteúdo dos arquivos .env de cada ambiente no formato JSON nas variaveis PROD_ENV_VARS_JSON e HMG_ENV_VARS_JSON nos screts do repositório

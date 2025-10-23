@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with 
+// your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+ provider = "prisma-client-js"
+ previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL") //deve estar configurado no arquivo .env
+ schemas = ["mac", "public"] //schemas que serão utilizados
+}
+
+model pessoa {
+    id          Int    @id @default(autoincrement())
+    bl_ativo    Int
+    ds_mail     String? @unique
+    ds_cpf_cnpj String @unique
+    ds_nome_completo String
+    dt_ultimo_login DateTime?
+    dt_user_alteracao DateTime?
+
+    @@map("cm_pessoa")
+    @@schema("public")
+}
